@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-background: #0b0e11;
+  --color-foreground: #ffffff;
+
+  --color-primary: #2463eb;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #00c076;
+  --color-secondary-foreground: #ffffff;
+
+  --color-muted: #1a1d21;
+  --color-muted-foreground: #9ba3af;
+
+  --color-accent: #2463eb;
+  --color-accent-foreground: #ffffff;
+
+  --color-border: #2a2e35;
+  
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.75rem;
+
+  --shadow-glow: 0 0 20px rgba(36, 99, 235, 0.2);
+  --shadow-amber: 0 0 20px rgba(0, 192, 118, 0.2);
+}
+
+@layer base {
+  :root {
+    --background: 210 20% 6%;
+    --foreground: 0 0% 100%;
+    --muted: 210 12% 12%;
+    --muted-foreground: 215 16% 65%;
+    --border: 215 12% 18%;
+    --card: 210 12% 9%;
+  }
+
+  /* Force dark mode as default for Pocket Option feel */
+  html {
+    color-scheme: dark;
+    background-color: #0b0e11;
+  }
+
+  body {
+    background-color: #0b0e11;
+    color: #ffffff;
+    @apply antialiased transition-colors duration-300;
+  }
+
+  /* RTL Support for Arabic */
+  [dir="rtl"] body {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-[#0b0e11]/90 backdrop-blur-md border-b border-[#2a2e35];
+  }
+
+  .btn-hero {
+    @apply bg-[#2463eb] text-white font-bold px-8 py-3 rounded-md shadow-lg hover:bg-[#1d4ed8] transition-all duration-200 cursor-pointer active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-[#00c076] text-white font-bold px-8 py-3 rounded-md shadow-lg hover:bg-[#00a365] transition-all duration-200 cursor-pointer active:scale-95;
+  }
+
+  .ticket-card {
+    @apply bg-[#1a1d21] rounded-lg border border-[#2a2e35] shadow-sm hover:border-[#3b82f6]/50 transition-all duration-200;
+  }
+}
+

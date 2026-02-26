@@ -1,0 +1,5 @@
+{
+  "name": "Smart Train EG",
+  "description": "The smartest way to travel across Egypt. Book your train tickets with ease and reliability.",
+  "requestFramePermissions": ["camera"]
+}
